@@ -4,9 +4,9 @@
 -- list_user_books_paged: memo 컬럼 제거
 -- 리더보드·캘린더 집계 RPC
 
-create table if not exists public.user_book_memos (
+create table if not exists bookfolio.user_book_memos (
   id uuid primary key default gen_random_uuid(),
-  user_book_id uuid not null references public.user_books (id) on delete cascade,
+  user_book_id uuid not null references bookfolio.user_books (id) on delete cascade,
   body_md text not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -14,19 +14,19 @@ create table if not exists public.user_book_memos (
 );
 
 create index if not exists idx_user_book_memos_ub_updated
-  on public.user_book_memos (user_book_id, updated_at desc);
+  on bookfolio.user_book_memos (user_book_id, updated_at desc);
 
-drop trigger if exists set_user_book_memos_updated_at on public.user_book_memos;
+drop trigger if exists set_user_book_memos_updated_at on bookfolio.user_book_memos;
 create trigger set_user_book_memos_updated_at
-  before update on public.user_book_memos
-  for each row execute procedure public.set_updated_at ();
+  before update on bookfolio.user_book_memos
+  for each row execute procedure bookfolio.set_updated_at ();
 
-alter table public.user_book_memos enable row level security;
+alter table bookfolio.user_book_memos enable row level security;
 
-create table if not exists public.book_one_liners (
+create table if not exists bookfolio.book_one_liners (
   id uuid primary key default gen_random_uuid(),
-  user_id uuid not null references public.app_users (id) on delete cascade,
-  book_id uuid not null references public.books (id) on delete cascade,
+  user_id uuid not null references bookfolio.app_users (id) on delete cascade,
+  book_id uuid not null references bookfolio.books (id) on delete cascade,
   body text not null,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
@@ -34,18 +34,18 @@ create table if not exists public.book_one_liners (
   constraint book_one_liners_body_len check (char_length(body) between 1 and 500)
 );
 
-create index if not exists idx_book_one_liners_book_id on public.book_one_liners (book_id);
+create index if not exists idx_book_one_liners_book_id on bookfolio.book_one_liners (book_id);
 
-drop trigger if exists set_book_one_liners_updated_at on public.book_one_liners;
+drop trigger if exists set_book_one_liners_updated_at on bookfolio.book_one_liners;
 create trigger set_book_one_liners_updated_at
-  before update on public.book_one_liners
-  for each row execute procedure public.set_updated_at ();
+  before update on bookfolio.book_one_liners
+  for each row execute procedure bookfolio.set_updated_at ();
 
-alter table public.book_one_liners enable row level security;
+alter table bookfolio.book_one_liners enable row level security;
 
-create table if not exists public.user_book_reading_events (
+create table if not exists bookfolio.user_book_reading_events (
   id uuid primary key default gen_random_uuid(),
-  user_book_id uuid not null references public.user_books (id) on delete cascade,
+  user_book_id uuid not null references bookfolio.user_books (id) on delete cascade,
   event_type text not null check (
     event_type in ('read_start', 'progress', 'read_pause', 'read_complete', 'dropped')
   ),
@@ -55,25 +55,25 @@ create table if not exists public.user_book_reading_events (
 );
 
 create index if not exists idx_ub_reading_events_ub_time
-  on public.user_book_reading_events (user_book_id, occurred_at desc);
+  on bookfolio.user_book_reading_events (user_book_id, occurred_at desc);
 
 create index if not exists idx_ub_reading_events_time
-  on public.user_book_reading_events (occurred_at);
+  on bookfolio.user_book_reading_events (occurred_at);
 
-alter table public.user_book_reading_events enable row level security;
+alter table bookfolio.user_book_reading_events enable row level security;
 
 -- memo → memos (한 행으로 이관)
-insert into public.user_book_memos (user_book_id, body_md, created_at, updated_at)
+insert into bookfolio.user_book_memos (user_book_id, body_md, created_at, updated_at)
 select ub.id, trim(ub.memo), ub.updated_at, ub.updated_at
-from public.user_books ub
+from bookfolio.user_books ub
 where ub.memo is not null
   and length(trim(ub.memo)) > 0;
 
-alter table public.user_books drop column if exists memo;
+alter table bookfolio.user_books drop column if exists memo;
 
-drop function if exists public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text);
+drop function if exists bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text);
 
-create or replace function public.list_user_books_paged(
+create or replace function bookfolio.list_user_books_paged(
   p_user_id uuid,
   p_search text,
   p_limit int,
@@ -86,7 +86,7 @@ create or replace function public.list_user_books_paged(
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_total bigint;
@@ -97,8 +97,8 @@ declare
   off int := greatest(0, coalesce(p_offset, 0));
 begin
   select count(*)::bigint into v_total
-  from public.user_books ub
-  inner join public.books b on b.id = ub.book_id
+  from bookfolio.user_books ub
+  inner join bookfolio.books b on b.id = ub.book_id
   where ub.user_id = p_user_id
     and (p_format is null or p_format = '' or p_format = 'all' or ub.format = p_format)
     and (
@@ -145,8 +145,8 @@ begin
           ub.location,
           ub.created_at,
           ub.updated_at
-        from public.user_books ub
-        inner join public.books b on b.id = ub.book_id
+        from bookfolio.user_books ub
+        inner join bookfolio.books b on b.id = ub.book_id
         where ub.user_id = p_user_id
           and (p_format is null or p_format = '' or p_format = 'all' or ub.format = p_format)
           and (
@@ -180,11 +180,11 @@ begin
 end;
 $$;
 
-revoke all on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text) from public;
-grant execute on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text) to service_role;
+revoke all on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text) from public;
+grant execute on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text) to service_role;
 
 -- 완독 권수 / 소장 권수 리더보드 (표시명은 app_profiles·app_users)
-create or replace function public.reading_leaderboard(
+create or replace function bookfolio.reading_leaderboard(
   p_user_id uuid,
   p_kind text,
   p_top_n int
@@ -192,7 +192,7 @@ create or replace function public.reading_leaderboard(
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_top json;
@@ -211,7 +211,7 @@ begin
         when p_kind = 'completed' then count(*) filter (where ub.reading_status = 'completed')
         else count(*) filter (where ub.is_owned = true)
       end as cnt
-    from public.user_books ub
+    from bookfolio.user_books ub
     group by ub.user_id
   ),
   filtered as (
@@ -223,8 +223,8 @@ begin
       f.cnt,
       coalesce(ap.display_name, au.name, split_part(au.email, '@', 1), '') as display_name
     from filtered f
-    inner join public.app_users au on au.id = f.user_id
-    left join public.app_profiles ap on ap.id = f.user_id
+    inner join bookfolio.app_users au on au.id = f.user_id
+    left join bookfolio.app_profiles ap on ap.id = f.user_id
   ),
   ranked as (
     select
@@ -268,11 +268,11 @@ begin
 end;
 $$;
 
-revoke all on function public.reading_leaderboard(uuid, text, int) from public;
-grant execute on function public.reading_leaderboard(uuid, text, int) to service_role;
+revoke all on function bookfolio.reading_leaderboard(uuid, text, int) from public;
+grant execute on function bookfolio.reading_leaderboard(uuid, text, int) to service_role;
 
 -- 독서 이벤트 일일 집계 (UTC 날짜 문자열 키)
-create or replace function public.user_reading_events_calendar(
+create or replace function bookfolio.user_reading_events_calendar(
   p_user_id uuid,
   p_from date,
   p_to date
@@ -280,7 +280,7 @@ create or replace function public.user_reading_events_calendar(
 returns json
 language sql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
   select coalesce(
     json_object_agg(day::text, c),
@@ -290,8 +290,8 @@ as $$
     select
       (e.occurred_at at time zone 'utc')::date as day,
       count(*)::int as c
-    from public.user_book_reading_events e
-    inner join public.user_books ub on ub.id = e.user_book_id
+    from bookfolio.user_book_reading_events e
+    inner join bookfolio.user_books ub on ub.id = e.user_book_id
     where ub.user_id = p_user_id
       and (e.occurred_at at time zone 'utc')::date >= p_from
       and (e.occurred_at at time zone 'utc')::date <= p_to
@@ -299,9 +299,9 @@ as $$
   ) sub;
 $$;
 
-revoke all on function public.user_reading_events_calendar(uuid, date, date) from public;
-grant execute on function public.user_reading_events_calendar(uuid, date, date) to service_role;
+revoke all on function bookfolio.user_reading_events_calendar(uuid, date, date) from public;
+grant execute on function bookfolio.user_reading_events_calendar(uuid, date, date) to service_role;
 
-comment on table public.user_book_memos is '개인 소장 한 권에 대한 마크다운 메모(다건).';
-comment on table public.book_one_liners is '사용자×도서당 1개 공개 한줄평(소장 시 작성).';
-comment on table public.user_book_reading_events is '개인 독서 이벤트(시작·진도·완독·하차 등).';
+comment on table bookfolio.user_book_memos is '개인 소장 한 권에 대한 마크다운 메모(다건).';
+comment on table bookfolio.book_one_liners is '사용자×도서당 1개 공개 한줄평(소장 시 작성).';
+comment on table bookfolio.user_book_reading_events is '개인 독서 이벤트(시작·진도·완독·하차 등).';

@@ -8,6 +8,7 @@ export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
 
   return createServerClient(env.supabaseUrl, env.supabaseAnonKey, {
+    db: { schema: env.supabaseSchema },
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -27,6 +28,7 @@ export function createSupabaseAdminClient() {
   }
 
   return createClient(env.supabaseUrl, env.supabaseServiceRoleKey, {
+    db: { schema: env.supabaseSchema },
     auth: { autoRefreshToken: false, persistSession: false }
   });
 }

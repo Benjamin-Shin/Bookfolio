@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 /**
  * `book_authors` 행을 교체하고, 트리거로 `books.authors` text[] 를 동기화합니다.

@@ -16,7 +16,7 @@ import { replaceBookAuthorLinks } from "@/lib/books/replace-book-author-links";
 import { tryRecordDailyActivityCheckIn } from "@/lib/points/daily-check-in";
 import { awardPointsUserBookRegister } from "@/lib/points/award-points";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 /** RPC `list_user_books_paged`가 반환하는 평탄화 행 (books 조인 결과). */
 type DbUserBook = {

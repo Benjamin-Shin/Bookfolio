@@ -46,8 +46,8 @@ export async function POST(request: NextRequest) {
     }
 
     await upsertAppProfileRow(userId, {
-      displayName: body.displayName,
-      avatarUrl: body.avatarUrl,
+      displayName: undefined,
+      avatarUrl: undefined,
       gender: body.gender,
       birthDate: body.birthDate,
       genderPublic: body.genderPublic,

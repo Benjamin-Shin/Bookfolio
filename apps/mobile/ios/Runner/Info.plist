@@ -18,6 +18,7 @@
 	<string>seogadam_mobile</string>
 	<key>CFBundleURLTypes</key>
 	<array>
+        <dict><key>CFBundleURLSchemes</key><array><string>app.bookfolio.seogadam</string></array></dict>
 		<dict>
 			<key>CFBundleTypeRole</key>
 			<string>Editor</string>

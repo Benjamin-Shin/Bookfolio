@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 import { aladinItemLookupByIsbn } from "@/lib/books/aladin-item-lookup";
 import { buildKyoboBookSearchUrl } from "@/lib/books/kyobo-search-url";

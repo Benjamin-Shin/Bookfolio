@@ -48,7 +48,7 @@ class _AuthGateState extends State<AuthGate> {
         if (!auth.isAuthenticated) {
           return const NetworkGate(child: LoginScreen());
         }
-        return const _AuthenticatedSessionRoot();
+        return Listener(onPointerDown: (_) => unawaited(auth.recordActivity()), onPointerSignal: (_) => unawaited(auth.recordActivity()), child: const _AuthenticatedSessionRoot());
       },
     );
   }

@@ -9,7 +9,7 @@ import type { RepositoryContext } from "@/lib/books/repository";
 import { assertLibraryMember, assertLibraryOwner } from "@/lib/libraries/repository";
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 type DbLibraryEventRow = {
   id: string;

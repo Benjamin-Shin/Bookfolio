@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 function calendarDateInTimeZone(now: Date, ianaTimeZone: string): string {
   try {

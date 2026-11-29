@@ -1,0 +1,779 @@
+{
+  "advisories": {
+    "1124066": {
+      "findings": [
+        {
+          "version": "0.34.5",
+          "paths": [
+            "apps__web>next>sharp",
+            "apps__web>next-auth>next>sharp"
+          ],
+          "dev": false,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1124066,
+      "title": "sharp inherited vulnerabilities in libvips: CVE-2026-33327, CVE-2026-33328, CVE-2026-35590, CVE-2026-35591",
+      "module_name": "sharp",
+      "vulnerable_versions": "<0.35.0",
+      "patched_versions": ">=0.35.0",
+      "severity": "high",
+      "cwe": "CWE-1395",
+      "github_advisory_id": "GHSA-f88m-g3jw-g9cj",
+      "url": "https://github.com/advisories/GHSA-f88m-g3jw-g9cj"
+    },
+    "1124172": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124172,
+      "title": "Next.js: Denial of Service in App Router using Server Actions",
+      "module_name": "next",
+      "vulnerable_versions": ">=13.0.0 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "high",
+      "cwe": "CWE-834",
+      "github_advisory_id": "GHSA-m99w-x7hq-7vfj",
+      "url": "https://github.com/advisories/GHSA-m99w-x7hq-7vfj"
+    },
+    "1124185": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124185,
+      "title": "Next.js: Server-Side Request Forgery in Server Actions on custom servers",
+      "module_name": "next",
+      "vulnerable_versions": ">=14.1.1 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "high",
+      "cwe": "CWE-918",
+      "github_advisory_id": "GHSA-89xv-2m56-2m9x",
+      "url": "https://github.com/advisories/GHSA-89xv-2m56-2m9x"
+    },
+    "1124187": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124187,
+      "title": "Next.js: Cache confusion of response bodies for requests with bodies",
+      "module_name": "next",
+      "vulnerable_versions": ">=13.0.0 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "moderate",
+      "cwe": "CWE-524",
+      "github_advisory_id": "GHSA-68g3-v927-f742",
+      "url": "https://github.com/advisories/GHSA-68g3-v927-f742"
+    },
+    "1124189": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124189,
+      "title": "Next.js: Cache confusion of response bodies for requests with bodies containing invalid UTF-8 byte sequences",
+      "module_name": "next",
+      "vulnerable_versions": ">=13.0.0 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "moderate",
+      "cwe": "CWE-116",
+      "github_advisory_id": "GHSA-4633-3j49-mh5q",
+      "url": "https://github.com/advisories/GHSA-4633-3j49-mh5q"
+    },
+    "1124191": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124191,
+      "title": "Next.js: Unbounded Server Action payload in Edge runtime",
+      "module_name": "next",
+      "vulnerable_versions": ">=13.0.0 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "moderate",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-4c39-4ccg-62r3",
+      "url": "https://github.com/advisories/GHSA-4c39-4ccg-62r3"
+    },
+    "1124193": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124193,
+      "title": "Next.js: Server-Side Request Forgery in rewrites via attacker-controlled destination hostname",
+      "module_name": "next",
+      "vulnerable_versions": ">=12.0.0 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "high",
+      "cwe": "CWE-918",
+      "github_advisory_id": "GHSA-p9j2-gv94-2wf4",
+      "url": "https://github.com/advisories/GHSA-p9j2-gv94-2wf4"
+    },
+    "1124195": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124195,
+      "title": "Next.js: Denial of Service in the Image Optimization API using SVGs",
+      "module_name": "next",
+      "vulnerable_versions": ">=15.5.0 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "moderate",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-q8wf-6r8g-63ch",
+      "url": "https://github.com/advisories/GHSA-q8wf-6r8g-63ch"
+    },
+    "1124197": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1124197,
+      "title": "Next.js: Unauthenticated disclosure of internal Server Function endpoints",
+      "module_name": "next",
+      "vulnerable_versions": ">=13.0.0 <15.5.21",
+      "patched_versions": ">=15.5.21",
+      "severity": "moderate",
+      "cwe": "CWE-201",
+      "github_advisory_id": "GHSA-955p-x3mx-jcvp",
+      "url": "https://github.com/advisories/GHSA-955p-x3mx-jcvp"
+    },
+    "1130709": {
+      "findings": [
+        {
+          "version": "8.5.15",
+          "paths": [
+            "apps__web>@tailwindcss/postcss>postcss",
+            "apps__web>next>postcss",
+            "apps__web>next-auth>next>postcss",
+            "apps__web>postcss"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1130709,
+      "title": "PostCSS: incomplete fix of GHSA-6g55-p6wh-862q — attacker-controlled sourceMappingURL reads arbitrary .map files when `from` is unset",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.22",
+      "patched_versions": ">=8.5.23",
+      "severity": "moderate",
+      "cwe": "CWE-22, CWE-200",
+      "github_advisory_id": "GHSA-fxqj-rqcc-2cmp",
+      "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp"
+    },
+    "1138811": {
+      "findings": [
+        {
+          "version": "3.3.12",
+          "paths": [
+            "apps__web>@tailwindcss/postcss>postcss>nanoid",
+            "apps__web>next>postcss>nanoid",
+            "apps__web>next-auth>next>postcss>nanoid",
+            "apps__web>postcss>nanoid"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1138811,
+      "title": "nanoid: non-secure generators can loop indefinitely with negative size",
+      "module_name": "nanoid",
+      "vulnerable_versions": "<3.3.16",
+      "patched_versions": ">=3.3.16",
+      "severity": "high",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-28wg-ghj8-5hjv",
+      "url": "https://github.com/advisories/GHSA-28wg-ghj8-5hjv"
+    },
+    "1139357": {
+      "findings": [
+        {
+          "version": "5.0.0-beta.30",
+          "paths": [
+            "apps__web>next-auth"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139357,
+      "title": "Auth.js: Configuration errors can cause existence-based auth checks to fail open (auth object populated with an error)",
+      "module_name": "next-auth",
+      "vulnerable_versions": ">=5.0.0-beta.0 <=5.0.0-beta.31",
+      "patched_versions": ">=5.0.0",
+      "severity": "critical",
+      "cwe": "CWE-285, CWE-636",
+      "github_advisory_id": "GHSA-8fpg-xm3f-6cx3",
+      "url": "https://github.com/advisories/GHSA-8fpg-xm3f-6cx3"
+    },
+    "1139361": {
+      "findings": [
+        {
+          "version": "5.0.0-beta.30",
+          "paths": [
+            "apps__web>next-auth"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139361,
+      "title": "Auth.js: Email normalizer validates the address before Unicode normalization, allowing a homoglyph @ bypass",
+      "module_name": "next-auth",
+      "vulnerable_versions": ">=5.0.0-beta.1 <=5.0.0-beta.31",
+      "patched_versions": ">=5.0.0",
+      "severity": "critical",
+      "cwe": "CWE-180",
+      "github_advisory_id": "GHSA-7rqj-j65f-68wh",
+      "url": "https://github.com/advisories/GHSA-7rqj-j65f-68wh"
+    },
+    "1139363": {
+      "findings": [
+        {
+          "version": "0.41.0",
+          "paths": [
+            "apps__web>next-auth>@auth/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139363,
+      "title": "Auth.js: Email normalizer validates the address before Unicode normalization, allowing a homoglyph @ bypass",
+      "module_name": "@auth/core",
+      "vulnerable_versions": ">=0.1.0 <0.41.3",
+      "patched_versions": ">=0.41.3",
+      "severity": "critical",
+      "cwe": "CWE-180",
+      "github_advisory_id": "GHSA-7rqj-j65f-68wh",
+      "url": "https://github.com/advisories/GHSA-7rqj-j65f-68wh"
+    },
+    "1139427": {
+      "findings": [
+        {
+          "version": "3.3.12",
+          "paths": [
+            "apps__web>@tailwindcss/postcss>postcss>nanoid",
+            "apps__web>next>postcss>nanoid",
+            "apps__web>next-auth>next>postcss>nanoid",
+            "apps__web>postcss>nanoid"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139427,
+      "title": "nanoid: custom generators can loop indefinitely when size is zero",
+      "module_name": "nanoid",
+      "vulnerable_versions": "<3.3.18",
+      "patched_versions": ">=3.3.18",
+      "severity": "high",
+      "cwe": "CWE-835",
+      "github_advisory_id": "GHSA-2v37-7h3g-55p8",
+      "url": "https://github.com/advisories/GHSA-2v37-7h3g-55p8"
+    },
+    "1139510": {
+      "findings": [
+        {
+          "version": "8.5.15",
+          "paths": [
+            "apps__web>@tailwindcss/postcss>postcss",
+            "apps__web>next>postcss",
+            "apps__web>next-auth>next>postcss",
+            "apps__web>postcss"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139510,
+      "title": "PostCSS: Path Traversal in Previous Source Map Auto-Loading (sourceMappingURL) leads to Arbitrary .map File Disclosure",
+      "module_name": "postcss",
+      "vulnerable_versions": "<=8.5.17",
+      "patched_versions": ">=8.5.18",
+      "severity": "high",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-r28c-9q8g-f849",
+      "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    },
+    "1139571": {
+      "findings": [
+        {
+          "version": "5.0.0-beta.30",
+          "paths": [
+            "apps__web>next-auth"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139571,
+      "title": "Auth.js: getToken() throws an uncaught exception on malformed Bearer authorization headers",
+      "module_name": "next-auth",
+      "vulnerable_versions": ">=5.0.0-beta.0 <=5.0.0-beta.31",
+      "patched_versions": ">=5.0.0",
+      "severity": "high",
+      "cwe": "CWE-20",
+      "github_advisory_id": "GHSA-xmf8-cvqr-rfgj",
+      "url": "https://github.com/advisories/GHSA-xmf8-cvqr-rfgj"
+    },
+    "1139572": {
+      "findings": [
+        {
+          "version": "0.41.0",
+          "paths": [
+            "apps__web>next-auth>@auth/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139572,
+      "title": "Auth.js: getToken() throws an uncaught exception on malformed Bearer authorization headers",
+      "module_name": "@auth/core",
+      "vulnerable_versions": ">=0.1.0 <0.41.3",
+      "patched_versions": ">=0.41.3",
+      "severity": "high",
+      "cwe": "CWE-20",
+      "github_advisory_id": "GHSA-xmf8-cvqr-rfgj",
+      "url": "https://github.com/advisories/GHSA-xmf8-cvqr-rfgj"
+    },
+    "1139574": {
+      "findings": [
+        {
+          "version": "5.0.0-beta.30",
+          "paths": [
+            "apps__web>next-auth"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139574,
+      "title": "Auth.js: OAuth state, nonce, and PKCE check cookies are not bound to the provider that created them",
+      "module_name": "next-auth",
+      "vulnerable_versions": ">=5.0.0-beta.1 <=5.0.0-beta.31",
+      "patched_versions": ">=5.0.0",
+      "severity": "moderate",
+      "cwe": "CWE-345, CWE-346, CWE-940",
+      "github_advisory_id": "GHSA-x445-f3h2-j279",
+      "url": "https://github.com/advisories/GHSA-x445-f3h2-j279"
+    },
+    "1139575": {
+      "findings": [
+        {
+          "version": "0.41.0",
+          "paths": [
+            "apps__web>next-auth>@auth/core"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1139575,
+      "title": "Auth.js: OAuth state, nonce, and PKCE check cookies are not bound to the provider that created them",
+      "module_name": "@auth/core",
+      "vulnerable_versions": "<=0.41.2",
+      "patched_versions": ">=0.41.3",
+      "severity": "moderate",
+      "cwe": "CWE-345, CWE-346, CWE-940",
+      "github_advisory_id": "GHSA-x445-f3h2-j279",
+      "url": "https://github.com/advisories/GHSA-x445-f3h2-j279"
+    },
+    "1193677": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193677,
+      "title": "Next.js: Unauthenticated Remote Code Execution on windows-hosted servers",
+      "module_name": "next",
+      "vulnerable_versions": ">=13.4.0 <15.5.24",
+      "patched_versions": ">=15.5.24",
+      "severity": "critical",
+      "cwe": "CWE-22",
+      "github_advisory_id": "GHSA-p293-qw3h-jr36",
+      "url": "https://github.com/advisories/GHSA-p293-qw3h-jr36"
+    },
+    "1193725": {
+      "findings": [
+        {
+          "version": "0.34.5",
+          "paths": [
+            "apps__web>next>sharp",
+            "apps__web>next-auth>next>sharp"
+          ],
+          "dev": false,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1193725,
+      "title": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+      "module_name": "sharp",
+      "vulnerable_versions": "<0.35.4",
+      "patched_versions": ">=0.35.4",
+      "severity": "high",
+      "cwe": "CWE-122",
+      "github_advisory_id": "GHSA-rgj7-g3m4-5g8c",
+      "url": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c"
+    },
+    "1193733": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1193733,
+      "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when AVIF files are used",
+      "module_name": "next",
+      "vulnerable_versions": ">=10.0.0 <15.5.24",
+      "patched_versions": ">=15.5.24",
+      "severity": "critical",
+      "cwe": "CWE-1395",
+      "github_advisory_id": "GHSA-2xp9-vwfh-vxw4",
+      "url": "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4"
+    },
+    "1241209": {
+      "findings": [
+        {
+          "version": "1.2.1",
+          "paths": [
+            "apps__web>@tailwindcss/postcss>@tailwindcss/node>source-map-js",
+            "apps__web>@tailwindcss/postcss>postcss>source-map-js",
+            "apps__web>next>postcss>source-map-js",
+            "apps__web>next-auth>next>postcss>source-map-js",
+            "apps__web>postcss>source-map-js"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241209,
+      "title": "source-map-js allows event-loop denial of service through indexed source-map section offsets",
+      "module_name": "source-map-js",
+      "vulnerable_versions": ">=1.0.0 <1.2.2",
+      "patched_versions": ">=1.2.2",
+      "severity": "high",
+      "cwe": "CWE-1284",
+      "github_advisory_id": "GHSA-68fv-2mgg-jv7q",
+      "url": "https://github.com/advisories/GHSA-68fv-2mgg-jv7q"
+    },
+    "1241331": {
+      "findings": [
+        {
+          "version": "0.34.5",
+          "paths": [
+            "apps__web>next>sharp",
+            "apps__web>next-auth>next>sharp"
+          ],
+          "dev": false,
+          "optional": true,
+          "bundled": false
+        }
+      ],
+      "id": 1241331,
+      "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+      "module_name": "sharp",
+      "vulnerable_versions": "<0.35.5",
+      "patched_versions": ">=0.35.5",
+      "severity": "high",
+      "cwe": "CWE-416, CWE-1395",
+      "github_advisory_id": "GHSA-wq5f-xc86-pv6w",
+      "url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w"
+    },
+    "1241491": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241491,
+      "title": "Next.js has cache poisoning of SSG and ISR pages in self-hosted applications",
+      "module_name": "next",
+      "vulnerable_versions": ">=15.0.0 <15.5.27",
+      "patched_versions": ">=15.5.27",
+      "severity": "moderate",
+      "cwe": "CWE-524",
+      "github_advisory_id": "GHSA-4jqv-mc3x-m676",
+      "url": "https://github.com/advisories/GHSA-4jqv-mc3x-m676"
+    },
+    "1241494": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1241494,
+      "title": "Next.js has cache poisoning in SSG/ISR rendering that leads to cross-user content substitution and persistent denial of service",
+      "module_name": "next",
+      "vulnerable_versions": ">=15.0.0 <15.5.27",
+      "patched_versions": ">=15.5.27",
+      "severity": "moderate",
+      "cwe": "CWE-524",
+      "github_advisory_id": "GHSA-mcj8-r9mp-w47p",
+      "url": "https://github.com/advisories/GHSA-mcj8-r9mp-w47p"
+    },
+    "1242817": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242817,
+      "title": "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+      "module_name": "next",
+      "vulnerable_versions": ">=10.0.0 <=15.5.27",
+      "patched_versions": ">=15.5.28",
+      "severity": "critical",
+      "cwe": "CWE-1395",
+      "github_advisory_id": "GHSA-2464-fhr4-w9xw",
+      "url": "https://github.com/advisories/GHSA-2464-fhr4-w9xw"
+    },
+    "1242819": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1242819,
+      "title": "Next.js: Denial of Service in App Router using Server Actions",
+      "module_name": "next",
+      "vulnerable_versions": ">=13.0.0 <=15.5.27",
+      "patched_versions": ">=15.5.28",
+      "severity": "high",
+      "cwe": "CWE-770",
+      "github_advisory_id": "GHSA-p3m5-59mp-jv5r",
+      "url": "https://github.com/advisories/GHSA-p3m5-59mp-jv5r"
+    },
+    "1246029": {
+      "findings": [
+        {
+          "version": "5.8.0",
+          "paths": [
+            "apps__web>fast-xml-parser"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1246029,
+      "title": "fast-xml-parser: Quadratic CPU consumption scanning unterminated stop-node tags",
+      "module_name": "fast-xml-parser",
+      "vulnerable_versions": "<=5.11.2",
+      "patched_versions": ">=5.11.3",
+      "severity": "low",
+      "cwe": "CWE-407",
+      "github_advisory_id": "GHSA-474x-hrwr-fgx4",
+      "url": "https://github.com/advisories/GHSA-474x-hrwr-fgx4"
+    },
+    "1248079": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1248079,
+      "title": "Next.js: SVG rejection bypass in the image optimization",
+      "module_name": "next",
+      "vulnerable_versions": ">=15.0.0 <=15.5.28",
+      "patched_versions": ">=15.5.29",
+      "severity": "moderate",
+      "cwe": "CWE-1287",
+      "github_advisory_id": "GHSA-7qx7-33qx-rqx2",
+      "url": "https://github.com/advisories/GHSA-7qx7-33qx-rqx2"
+    },
+    "1248081": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1248081,
+      "title": "Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes",
+      "module_name": "next",
+      "vulnerable_versions": ">=15.0.0 <=15.5.28",
+      "patched_versions": ">=15.5.29",
+      "severity": "moderate",
+      "cwe": "CWE-200, CWE-201",
+      "github_advisory_id": "GHSA-f3mh-rxg3-f5g2",
+      "url": "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2"
+    },
+    "1248082": {
+      "findings": [
+        {
+          "version": "15.5.18",
+          "paths": [
+            "apps__web>next",
+            "apps__web>next-auth>next"
+          ],
+          "dev": false,
+          "optional": false,
+          "bundled": false
+        }
+      ],
+      "id": 1248082,
+      "title": "Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses",
+      "module_name": "next",
+      "vulnerable_versions": "<=15.5.28",
+      "patched_versions": ">=15.5.29",
+      "severity": "moderate",
+      "cwe": "CWE-444",
+      "github_advisory_id": "GHSA-pc58-hwjq-p385",
+      "url": "https://github.com/advisories/GHSA-pc58-hwjq-p385"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 13,
+      "high": 13,
+      "critical": 6
+    },
+    "dependencies": 237,
+    "devDependencies": 2,
+    "optionalDependencies": 59,
+    "totalDependencies": 298
+  }
+}

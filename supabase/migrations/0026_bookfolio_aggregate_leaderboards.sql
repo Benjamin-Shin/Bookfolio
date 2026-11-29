@@ -1,14 +1,14 @@
 -- 북폴리오 집계: 포인트 잔액 순위, 다중 소장 도서(권수) TOP
 
 -- 회원별 포인트 잔액 리더보드 (`v_user_points_balance`; 잔액 > 0만 순위)
-create or replace function public.points_leaderboard(
+create or replace function bookfolio.points_leaderboard(
   p_user_id uuid,
   p_top_n int
 )
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_top json;
@@ -20,7 +20,7 @@ begin
     select
       v.user_id,
       v.points_balance::int as cnt
-    from public.v_user_points_balance v
+    from bookfolio.v_user_points_balance v
   ),
   filtered as (
     select * from balances where cnt > 0
@@ -31,8 +31,8 @@ begin
       f.cnt,
       coalesce(ap.display_name, au.name, split_part(au.email, '@', 1), '') as display_name
     from filtered f
-    inner join public.app_users au on au.id = f.user_id
-    left join public.app_profiles ap on ap.id = f.user_id
+    inner join bookfolio.app_users au on au.id = f.user_id
+    left join bookfolio.app_profiles ap on ap.id = f.user_id
   ),
   ranked as (
     select
@@ -73,7 +73,7 @@ begin
       'rank', null,
       'count',
       coalesce(
-        (select points_balance::int from public.v_user_points_balance where user_id = p_user_id),
+        (select points_balance::int from bookfolio.v_user_points_balance where user_id = p_user_id),
         0
       ),
       'totalRankedUsers', coalesce(v_total_ranked, 0)
@@ -84,17 +84,17 @@ begin
 end;
 $$;
 
-revoke all on function public.points_leaderboard(uuid, int) from public;
-grant execute on function public.points_leaderboard(uuid, int) to service_role;
+revoke all on function bookfolio.points_leaderboard(uuid, int) from public;
+grant execute on function bookfolio.points_leaderboard(uuid, int) to service_role;
 
 -- 소장(`is_owned`) 기준 동일 도서를 여러 회원이 등록한 횟수 TOP
-create or replace function public.owned_book_popularity_leaderboard(
+create or replace function bookfolio.owned_book_popularity_leaderboard(
   p_top_n int
 )
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_top json;
@@ -104,7 +104,7 @@ begin
     select
       ub.book_id,
       count(*)::int as owner_count
-    from public.user_books ub
+    from bookfolio.user_books ub
     where ub.is_owned is true
     group by ub.book_id
   ),
@@ -116,7 +116,7 @@ begin
       b.cover_url,
       rank() over (order by c.owner_count desc, c.book_id asc) as rnk
     from counts c
-    inner join public.books b on b.id = c.book_id
+    inner join bookfolio.books b on b.id = c.book_id
   ),
   top_rows as (
     select * from ranked
@@ -140,5 +140,5 @@ begin
 end;
 $$;
 
-revoke all on function public.owned_book_popularity_leaderboard(int) from public;
-grant execute on function public.owned_book_popularity_leaderboard(int) to service_role;
+revoke all on function bookfolio.owned_book_popularity_leaderboard(int) from public;
+grant execute on function bookfolio.owned_book_popularity_leaderboard(int) to service_role;

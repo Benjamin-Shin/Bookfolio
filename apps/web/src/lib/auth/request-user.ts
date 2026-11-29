@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 
 import { auth } from "@/auth";
 import { verifyMobileAccessToken } from "@/lib/auth/mobile-jwt";
-import { createSupabaseAdminClient } from "@/lib/supabase/server";
+
 
 /**
  * 세션·Bearer 모두 실패하면 null (익명 허용 엔드포인트용).
@@ -33,17 +33,7 @@ export async function getRequestUserId(request: NextRequest): Promise<string> {
       return mobileUserId;
     }
 
-    const admin = createSupabaseAdminClient();
-    const {
-      data: { user },
-      error
-    } = await admin.auth.getUser(token);
-
-    if (error || !user) {
-      throw new Error("Unauthorized");
-    }
-
-    return user.id;
+    throw new Error("Unauthorized");
   }
 
   throw new Error("Unauthorized");

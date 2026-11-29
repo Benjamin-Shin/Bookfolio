@@ -36,7 +36,7 @@ with params as (
     lower('user@example.com')::text as target_email
 )
 select id, email, name, created_at
-from public.app_users
+from bookfolio.app_users
 where id in (
   (select survivor_user_id from params),
   (select duplicate_user_id from params)
@@ -48,7 +48,7 @@ with params as (
   select lower('user@example.com')::text as target_email
 )
 select id, email, name, created_at
-from public.app_users
+from bookfolio.app_users
 where lower(email) = (select target_email from params)
 order by created_at;
 
@@ -67,11 +67,11 @@ begin
     raise exception 'survivor_user_id and duplicate_user_id must be different';
   end if;
 
-  if not exists (select 1 from public.app_users where id = v_survivor) then
+  if not exists (select 1 from bookfolio.app_users where id = v_survivor) then
     raise exception 'survivor_user_id not found: %', v_survivor;
   end if;
 
-  if not exists (select 1 from public.app_users where id = v_duplicate) then
+  if not exists (select 1 from bookfolio.app_users where id = v_duplicate) then
     raise exception 'duplicate_user_id not found: %', v_duplicate;
   end if;
 
@@ -87,7 +87,7 @@ begin
     join unnest(co.conkey) with ordinality as u(attnum, ord) on true
     join pg_attribute a on a.attrelid = co.conrelid and a.attnum = u.attnum
     where co.contype = 'f'
-      and co.confrelid = 'public.app_users'::regclass
+      and co.confrelid = 'bookfolio.app_users'::regclass
       and n.nspname = 'public'
   loop
     execute format(
@@ -98,18 +98,18 @@ begin
   end loop;
 
   -- survivor의 핵심 속성 보강(비어있을 때만)
-  update public.app_users s
+  update bookfolio.app_users s
   set
     name = coalesce(s.name, d.name),
     image = coalesce(s.image, d.image),
     email_verified = coalesce(s.email_verified, d.email_verified),
     updated_at = now()
-  from public.app_users d
+  from bookfolio.app_users d
   where s.id = v_survivor
     and d.id = v_duplicate;
 
   -- duplicate는 논리 보관(이메일 충돌 방지용 suffix 부여)
-  update public.app_users
+  update bookfolio.app_users
   set
     email = email || '.merged+' || replace(v_duplicate::text, '-', ''),
     name = coalesce(name, '[merged-duplicate]'),
@@ -140,7 +140,7 @@ begin
     join unnest(co.conkey) with ordinality as u(attnum, ord) on true
     join pg_attribute a on a.attrelid = co.conrelid and a.attnum = u.attnum
     where co.contype = 'f'
-      and co.confrelid = 'public.app_users'::regclass
+      and co.confrelid = 'bookfolio.app_users'::regclass
       and n.nspname = 'public'
   loop
     execute format(

@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 /**
  * 캐논 `books.id`에 달린 공개 한줄평(회원 표시명 포함).

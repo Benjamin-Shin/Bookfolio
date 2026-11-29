@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 /**
  * `books.isbn` 값 중 `keys`(정규화·10/13 변형 포함)에 해당하는 것만 모읍니다.

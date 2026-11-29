@@ -19,6 +19,12 @@ export const env = {
     process.env.NEXT_PUBLIC_PLAY_STORE_TESTING_URL?.trim() ||
     "https://play.google.com/apps/testing/app.bookfolio.seogadam",
 
+  get supabaseSchema(): "bookfolio" {
+    const schema = process.env.SUPABASE_DB_SCHEMA?.trim() || "bookfolio";
+    if (schema !== "bookfolio") throw new Error("SUPABASE_DB_SCHEMA must be bookfolio");
+    return schema;
+  },
+
   get supabaseUrl(): string {
     const v = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
     if (!v) throw new Error("Missing required environment variable: NEXT_PUBLIC_SUPABASE_URL");

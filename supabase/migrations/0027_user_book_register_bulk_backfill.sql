@@ -7,7 +7,7 @@
 -- @history
 -- - 2026-03-28: 초기 작성
 
-insert into public.user_points_ledger (
+insert into bookfolio.user_points_ledger (
   user_id,
   delta,
   balance_after,
@@ -34,27 +34,27 @@ from (
     coalesce(l.balance_after, 0) as prev_balance
   from (
     select ub.user_id, count(*)::int as cnt
-    from public.user_books ub
+    from bookfolio.user_books ub
     where ub.is_owned = true
     group by ub.user_id
   ) o
   inner join lateral (
     select pr.rule_version_id, pr.points
-    from public.point_rules pr
-    inner join public.point_rule_versions v on v.id = pr.rule_version_id
+    from bookfolio.point_rules pr
+    inner join bookfolio.point_rule_versions v on v.id = pr.rule_version_id
     where pr.event_code = 'user_book_register'
     order by v.version desc
     limit 1
   ) rr on true
   left join lateral (
     select coalesce(sum(spl.delta), 0)::int as credited
-    from public.user_points_ledger spl
+    from bookfolio.user_points_ledger spl
     where spl.user_id = o.user_id
       and spl.reason = 'user_book_register'
   ) a on true
   left join lateral (
     select l2.balance_after
-    from public.user_points_ledger l2
+    from bookfolio.user_points_ledger l2
     where l2.user_id = o.user_id
     order by l2.created_at desc, l2.id desc
     limit 1

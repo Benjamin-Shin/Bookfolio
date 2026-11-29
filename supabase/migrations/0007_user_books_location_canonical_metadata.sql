@@ -1,9 +1,9 @@
 -- user_books: 소유자 전용(형식·상태·메모·위치 등), 서지 메타는 books에서만
 -- 1) 위치(집/회사/빌려줌 등 자유 입력)
-alter table public.user_books
+alter table bookfolio.user_books
   add column if not exists location text;
 
-comment on column public.user_books.location is '물리적 위치·대여처 등 (예: 집, 회사, 이모에게 빌려줌)';
+comment on column bookfolio.user_books.location is '물리적 위치·대여처 등 (예: 집, 회사, 이모에게 빌려줌)';
 
 -- 2) book_id 없는 행: books 행 생성 후 연결 (ISBN이 있으면 기존 books 우선)
 do $$
@@ -12,21 +12,21 @@ declare
   v_book_id uuid;
 begin
   for r in
-    select * from public.user_books where book_id is null
+    select * from bookfolio.user_books where book_id is null
   loop
     if r.isbn is not null and length(trim(r.isbn)) > 0 then
       select b.id into v_book_id
-      from public.books b
+      from bookfolio.books b
       where b.isbn = trim(r.isbn)
       limit 1;
 
       if v_book_id is not null then
-        update public.user_books set book_id = v_book_id where id = r.id;
+        update bookfolio.user_books set book_id = v_book_id where id = r.id;
         continue;
       end if;
     end if;
 
-    insert into public.books (
+    insert into bookfolio.books (
       isbn,
       title,
       authors,
@@ -50,20 +50,20 @@ begin
     )
     returning id into v_book_id;
 
-    update public.user_books set book_id = v_book_id where id = r.id;
+    update bookfolio.user_books set book_id = v_book_id where id = r.id;
   end loop;
 end $$;
 
-alter table public.user_books alter column book_id set not null;
+alter table bookfolio.user_books alter column book_id set not null;
 
-alter table public.user_books
+alter table bookfolio.user_books
   drop constraint if exists user_books_book_id_fkey;
 
-alter table public.user_books
+alter table bookfolio.user_books
   add constraint user_books_book_id_fkey
-  foreign key (book_id) references public.books (id) on delete restrict;
+  foreign key (book_id) references bookfolio.books (id) on delete restrict;
 
-alter table public.user_books
+alter table bookfolio.user_books
   drop column if exists title,
   drop column if exists authors,
   drop column if exists isbn,
@@ -74,9 +74,9 @@ alter table public.user_books
   drop column if exists price_krw;
 
 -- 목록: books 조인 + 검색은 서지 기준
-drop function if exists public.list_user_books_paged(uuid, text, int, int, text, text, boolean);
+drop function if exists bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean);
 
-create or replace function public.list_user_books_paged(
+create or replace function bookfolio.list_user_books_paged(
   p_user_id uuid,
   p_search text,
   p_limit int,
@@ -88,7 +88,7 @@ create or replace function public.list_user_books_paged(
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_total bigint;
@@ -98,8 +98,8 @@ declare
   off int := greatest(0, coalesce(p_offset, 0));
 begin
   select count(*)::bigint into v_total
-  from public.user_books ub
-  inner join public.books b on b.id = ub.book_id
+  from bookfolio.user_books ub
+  inner join bookfolio.books b on b.id = ub.book_id
   where ub.user_id = p_user_id
     and (p_format is null or p_format = '' or p_format = 'all' or ub.format = p_format)
     and (
@@ -142,8 +142,8 @@ begin
           ub.location,
           ub.created_at,
           ub.updated_at
-        from public.user_books ub
-        inner join public.books b on b.id = ub.book_id
+        from bookfolio.user_books ub
+        inner join bookfolio.books b on b.id = ub.book_id
         where ub.user_id = p_user_id
           and (p_format is null or p_format = '' or p_format = 'all' or ub.format = p_format)
           and (
@@ -173,15 +173,15 @@ begin
 end;
 $$;
 
-revoke all on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean) from public;
-grant execute on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean) to service_role;
+revoke all on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean) from public;
+grant execute on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean) to service_role;
 
 -- 소장 가격 합계: books.price_krw 기준
-create or replace function public.user_owned_books_price_stats(p_user_id uuid)
+create or replace function bookfolio.user_owned_books_price_stats(p_user_id uuid)
 returns json
 language sql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
   select json_build_object(
     'totalKrw', coalesce(
@@ -197,10 +197,10 @@ as $$
     )::bigint,
     'ownedCount', (count(*) filter (where ub.is_owned = true))::bigint
   )
-  from public.user_books ub
-  inner join public.books b on b.id = ub.book_id
+  from bookfolio.user_books ub
+  inner join bookfolio.books b on b.id = ub.book_id
   where ub.user_id = p_user_id;
 $$;
 
-revoke all on function public.user_owned_books_price_stats(uuid) from public;
-grant execute on function public.user_owned_books_price_stats(uuid) to service_role;
+revoke all on function bookfolio.user_owned_books_price_stats(uuid) from public;
+grant execute on function bookfolio.user_owned_books_price_stats(uuid) to service_role;

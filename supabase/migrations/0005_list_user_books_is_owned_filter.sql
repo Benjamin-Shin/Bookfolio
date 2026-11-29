@@ -1,7 +1,7 @@
 -- list_user_books_paged: 소장 여부 필터 (대시보드 이중 책장용)
-drop function if exists public.list_user_books_paged(uuid, text, int, int, text, text);
+drop function if exists bookfolio.list_user_books_paged(uuid, text, int, int, text, text);
 
-create or replace function public.list_user_books_paged(
+create or replace function bookfolio.list_user_books_paged(
   p_user_id uuid,
   p_search text,
   p_limit int,
@@ -13,7 +13,7 @@ create or replace function public.list_user_books_paged(
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_total bigint;
@@ -23,7 +23,7 @@ declare
   off int := greatest(0, coalesce(p_offset, 0));
 begin
   select count(*)::bigint into v_total
-  from public.user_books ub
+  from bookfolio.user_books ub
   where ub.user_id = p_user_id
     and (p_format is null or p_format = '' or p_format = 'all' or ub.format = p_format)
     and (
@@ -47,7 +47,7 @@ begin
       select json_agg(row_to_json(t))
       from (
         select *
-        from public.user_books ub
+        from bookfolio.user_books ub
         where ub.user_id = p_user_id
           and (p_format is null or p_format = '' or p_format = 'all' or ub.format = p_format)
           and (
@@ -77,5 +77,5 @@ begin
 end;
 $$;
 
-revoke all on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean) from public;
-grant execute on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean) to service_role;
+revoke all on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean) from public;
+grant execute on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean) to service_role;

@@ -1,7 +1,7 @@
 -- list_user_books_paged: 선택적 제목순 정렬 (대시보드 소장 목록)
-drop function if exists public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text);
+drop function if exists bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text);
 
-create or replace function public.list_user_books_paged(
+create or replace function bookfolio.list_user_books_paged(
   p_user_id uuid,
   p_search text,
   p_limit int,
@@ -15,7 +15,7 @@ create or replace function public.list_user_books_paged(
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_total bigint;
@@ -27,8 +27,8 @@ declare
   off int := greatest(0, coalesce(p_offset, 0));
 begin
   select count(*)::bigint into v_total
-  from public.user_books ub
-  inner join public.books b on b.id = ub.book_id
+  from bookfolio.user_books ub
+  inner join bookfolio.books b on b.id = ub.book_id
   where ub.user_id = p_user_id
     and (p_format is null or p_format = '' or p_format = 'all' or b.format = p_format)
     and (
@@ -78,8 +78,8 @@ begin
           ub.location,
           ub.created_at,
           ub.updated_at
-        from public.user_books ub
-        inner join public.books b on b.id = ub.book_id
+        from bookfolio.user_books ub
+        inner join bookfolio.books b on b.id = ub.book_id
         where ub.user_id = p_user_id
           and (p_format is null or p_format = '' or p_format = 'all' or b.format = p_format)
           and (
@@ -115,5 +115,5 @@ begin
 end;
 $$;
 
-revoke all on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text) from public;
-grant execute on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text) to service_role;
+revoke all on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text) from public;
+grant execute on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text) to service_role;

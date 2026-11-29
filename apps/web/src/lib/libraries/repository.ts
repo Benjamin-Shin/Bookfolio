@@ -35,7 +35,7 @@ import {
   SharedLibraryPointsRequiredError,
   SharedLibraryVipOwnedCapError,
 } from "@/lib/libraries/shared-library-policy";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 type DbLibraryRow = {
   id: string;

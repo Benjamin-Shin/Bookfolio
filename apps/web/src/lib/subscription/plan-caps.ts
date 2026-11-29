@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 /**
  * `subscription_plans.caps_json` / 스냅샷 내부 `caps` 블록.

@@ -1,5 +1,5 @@
 import { compare } from "bcryptjs";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/server";
 

@@ -6,13 +6,6 @@
     "apps/*",
     "packages/*"
   ],
-  "pnpm": {
-    "overrides": {
-      "lodash": ">=4.18.0",
-      "ws": ">=8.20.1",
-      "postcss": ">=8.5.10"
-    }
-  },
   "scripts": {
     "dev:web": "pnpm --filter @bookfolio/web run dev",
     "build:web": "pnpm --filter @bookfolio/web run build",
@@ -27,7 +20,9 @@
     "build:mobile:ipa": "bash scripts/build-mobile.sh ipa",
     "build:mobile:ios": "bash scripts/build-mobile.sh ios",
     "gen:mobile-app-icon": "npx --yes sharp-cli resize 1024 1024 --input apps/web/public/assets/bookfolio_b_favicon.svg --output apps/mobile/assets/brand/app_icon.png && cd apps/mobile && dart run flutter_launcher_icons",
-    "db-push": "npx supabase@latest db push",
-    "view-sha1": "cd apps/mobile/android && ./gradlew signingReport"
-  }
+    "db-push": "python scripts/db-migrate.py apply",
+    "view-sha1": "cd apps/mobile/android && ./gradlew signingReport",
+    "db:status": "python scripts/db-migrate.py status"
+  },
+  "packageManager": "pnpm@11.22.0"
 }

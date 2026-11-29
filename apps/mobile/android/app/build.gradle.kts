@@ -60,6 +60,7 @@ android {
     defaultConfig {
         // Play Console 앱 패키지명과 동일해야 스토어 업로드·앱 업데이트가 매칭됨.
         applicationId = "app.bookfolio.seogadam"
+        manifestPlaceholders["appAuthRedirectScheme"] = "app.bookfolio.seogadam"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { BookfolioSupabaseClient as SupabaseClient } from "@/lib/supabase/types";
 
 /**
  * 활성 VIP 구독 여부 — `user_subscriptions.status = active` 이고 `current_period_end` > now().

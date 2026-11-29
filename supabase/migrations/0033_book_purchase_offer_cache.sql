@@ -1,8 +1,8 @@
 -- 비소장 상세용 구매 링크·가격 스냅샷 캐시(서버가 주기적으로 갱신).
 -- RLS: 정책 없음 — API는 service_role로만 접근.
 
-create table if not exists public.book_purchase_offer_cache (
-  book_id uuid not null references public.books (id) on delete cascade,
+create table if not exists bookfolio.book_purchase_offer_cache (
+  book_id uuid not null references bookfolio.books (id) on delete cascade,
   isbn text,
   title_hint text,
   aladin_url text,
@@ -21,9 +21,9 @@ create table if not exists public.book_purchase_offer_cache (
 );
 
 create index if not exists idx_book_purchase_offer_cache_expires
-  on public.book_purchase_offer_cache (expires_at);
+  on bookfolio.book_purchase_offer_cache (expires_at);
 
-comment on table public.book_purchase_offer_cache is
+comment on table bookfolio.book_purchase_offer_cache is
   '캐논 도서별 알라딘·네이버·교보문고 구매 힌트 URL·가격 스냅샷(만료 후 API에서 재조회).';
 
-alter table public.book_purchase_offer_cache enable row level security;
+alter table bookfolio.book_purchase_offer_cache enable row level security;

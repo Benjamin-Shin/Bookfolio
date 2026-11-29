@@ -1,23 +1,23 @@
 -- user_books: 개인 서가 정리용 태그(책당 최대 5). 장르(books.genre_slugs)와 별도.
 
-alter table public.user_books
+alter table bookfolio.user_books
   add column if not exists tags text[] not null default '{}';
 
-alter table public.user_books
+alter table bookfolio.user_books
   drop constraint if exists user_books_tags_max_five;
 
-alter table public.user_books
+alter table bookfolio.user_books
   add constraint user_books_tags_max_five
   check (cardinality(tags) <= 5);
 
-comment on column public.user_books.tags is '사용자 개인 태그(책당 최대 5). 내 서가 필터·정리용';
+comment on column bookfolio.user_books.tags is '사용자 개인 태그(책당 최대 5). 내 서가 필터·정리용';
 
-create index if not exists idx_user_books_tags on public.user_books using gin (tags);
+create index if not exists idx_user_books_tags on bookfolio.user_books using gin (tags);
 
 -- list_user_books_paged: tags 컬럼 반환 + p_tag 필터
-drop function if exists public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text, boolean);
+drop function if exists bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text, boolean);
 
-create or replace function public.list_user_books_paged(
+create or replace function bookfolio.list_user_books_paged(
   p_user_id uuid,
   p_search text,
   p_limit int,
@@ -33,7 +33,7 @@ create or replace function public.list_user_books_paged(
 returns json
 language plpgsql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
 declare
   v_total bigint;
@@ -47,8 +47,8 @@ declare
   v_hall boolean := coalesce(p_hall_of_fame, false);
 begin
   select count(*)::bigint into v_total
-  from public.user_books ub
-  inner join public.books b on b.id = ub.book_id
+  from bookfolio.user_books ub
+  inner join bookfolio.books b on b.id = ub.book_id
   where ub.user_id = p_user_id
     and (p_format is null or p_format = '' or p_format = 'all' or b.format = p_format)
     and (
@@ -118,8 +118,8 @@ begin
           ub.tags,
           ub.created_at,
           ub.updated_at
-        from public.user_books ub
-        inner join public.books b on b.id = ub.book_id
+        from bookfolio.user_books ub
+        inner join bookfolio.books b on b.id = ub.book_id
         where ub.user_id = p_user_id
           and (p_format is null or p_format = '' or p_format = 'all' or b.format = p_format)
           and (
@@ -174,21 +174,21 @@ begin
 end;
 $$;
 
-revoke all on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text, boolean, text) from public;
-grant execute on function public.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text, boolean, text) to service_role;
+revoke all on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text, boolean, text) from public;
+grant execute on function bookfolio.list_user_books_paged(uuid, text, int, int, text, text, boolean, text, text, boolean, text) to service_role;
 
-create or replace function public.list_user_book_tags(p_user_id uuid)
+create or replace function bookfolio.list_user_book_tags(p_user_id uuid)
 returns json
 language sql
 security definer
-set search_path = public
+set search_path = bookfolio
 as $$
   select coalesce(
     (
       select json_agg(tag order by tag)
       from (
         select distinct trim(t) as tag
-        from public.user_books ub,
+        from bookfolio.user_books ub,
           unnest(coalesce(ub.tags, '{}')) as t
         where ub.user_id = p_user_id
           and trim(t) <> ''
@@ -198,5 +198,5 @@ as $$
   );
 $$;
 
-revoke all on function public.list_user_book_tags(uuid) from public;
-grant execute on function public.list_user_book_tags(uuid) to service_role;
+revoke all on function bookfolio.list_user_book_tags(uuid) from public;
+grant execute on function bookfolio.list_user_book_tags(uuid) to service_role;

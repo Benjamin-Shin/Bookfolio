@@ -184,7 +184,7 @@ export async function appendUserBookMemoLine(
 }
 
 export async function fetchLatestMemoPreviewsForUserBookIds(
-  supabase: import("@supabase/supabase-js").SupabaseClient,
+  supabase: import("@/lib/supabase/types").BookfolioSupabaseClient,
   userBookIds: string[],
   maxLen = 120,
 ): Promise<Map<string, string | null>> {

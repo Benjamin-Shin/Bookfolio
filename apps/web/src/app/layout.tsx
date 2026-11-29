@@ -7,6 +7,7 @@ import { Providers } from "@/components/providers";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
+import {SsoMonitor} from "@/components/auth/sso-monitor";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -52,6 +53,7 @@ export default function RootLayout({
     <html lang="ko" className={cn(manrope.variable, newsreader.variable)}>
       <body className={cn(manrope.className, "antialiased")}>
         <Providers>
+          <SsoMonitor />
           <SiteHeader />
           <div className="flex min-h-0 flex-1 flex-col overflow-y-auto pt-14 pb-32">
             {children}

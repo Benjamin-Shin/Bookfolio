@@ -407,7 +407,7 @@ export function HeaderAccount({
                   }
                   setDeleteOpen(false);
                   setOpen(false);
-                  await signOut({ callbackUrl: "/" });
+                  const form=document.createElement('form');form.method='POST';form.action='/auth/signout';document.body.appendChild(form);form.submit();
                 } catch {
                   setDeleteError("네트워크 오류가 발생했습니다.");
                 } finally {
